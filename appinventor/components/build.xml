@@ -13,9 +13,7 @@
   </description>
 
   <target name="all"
-          depends="CommonConstants,AndroidRuntime,
-                   JsonComponentDescription,XmlComponentDescription,
-                   ComponentList,ComponentTranslation,Barcode">
+          depends="CommonConstants,AndroidRuntime,JsonComponentDescription,XmlComponentDescription,ComponentList,ComponentTranslation,Barcode">
   </target>
 
   <target name="tests"
@@ -479,7 +477,7 @@
        ===================================================================== -->
 
   <target name="Barcode"
-          depends=""
+          
           description="Generate ZXing embedded library">
     <property name="Barcode-class.dir" location="${class.dir}/Barcode" />
     <mkdir dir="${Barcode-class.dir}" />
@@ -503,7 +501,7 @@
        ===================================================================== -->
   <target name="ExternalComponentGenerator"
           description="generate extension files"
-          depends="AndroidRuntime, JsonComponentDescription, ComponentList">
+          depends="AndroidRuntime,JsonComponentDescription,ComponentList">
     <property  name="buildserver.files.library.dir" location="../buildserver/build/classes/BuildServer/files"/>
     <mkdir dir="${ExternalComponentGenerator-class.dir}" />
     <mkdir dir="${ExternalComponent.dir}" />
@@ -588,7 +586,7 @@
     </foreach>
   </target>
 
-  <target name="dexExtension" depends="">
+  <target name="dexExtension" >
     <basename property="extensionType" file="${extension}" suffix=".jar"/>
     <java jar="${lib.dir}/android/tools/dx.jar"
           fork="true"
@@ -616,7 +614,7 @@
 
   </target>
 
-  <target name="extensions" depends="ExternalComponentGenerator, jarAllExtensions, dexAllExtensions">
+  <target name="extensions" depends="ExternalComponentGenerator,jarAllExtensions,dexAllExtensions">
     <mkdir dir="${Extensions.dir}" />
     <foreach target="packExtension" param="extension" inheritall="true">
       <path>
@@ -627,4 +625,9 @@
     </foreach>
   </target>
 
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>
