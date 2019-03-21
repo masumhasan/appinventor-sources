@@ -125,4 +125,10 @@
     <delete dir="build"/>
     <delete dir="reports"/>
   </target>
+
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>
